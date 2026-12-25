@@ -1,0 +1,63 @@
+name: Refresh contribution banner
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-contribution-banner.yml"
+      - "scripts/update_contribution_banner.py"
+      - "tests/test_update_contribution_banner.py"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-contribution-banner.yml"
+      - "scripts/update_contribution_banner.py"
+      - "tests/test_update_contribution_banner.py"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test banner generation
+        run: python3 -m unittest discover -s tests -p 'test_update_contribution_banner.py' -v
+
+  refresh:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: contribution-banner-refresh
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch public PR counts and recent merged work
+        run: python3 scripts/update_contribution_banner.py --author "$GITHUB_REPOSITORY_OWNER"
+      - name: Commit changed contribution assets
+        run: |
+          git add -- assets/banners/open-source.svg README.md
+          if git diff --cached --quiet; then
+            echo "Contribution data unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh public contribution statistics and recent work"
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
