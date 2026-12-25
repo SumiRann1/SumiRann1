@@ -10,7 +10,7 @@
 
 I'm a Computer Science Engineering undergraduate at **IIT Bhilai**. I build backend services and AI applications, contribute to open-source projects, and enjoy understanding how software behaves beyond the happy path.
 
-**Currently exploring:** backend architecture, Redis caching, authentication, automated testing, CI/CD and reliable AI-agent workflows.
+<img src="assets/banners/current-focus.svg" alt="Currently exploring backend architecture and authentication, Redis caching, automated testing and CI/CD, and reliable AI-agent workflows." width="100%" />
 
 ---
 
@@ -55,14 +55,38 @@ I'm a Computer Science Engineering undergraduate at **IIT Bhilai**. I build back
 
 ## Open-source contributions
 
-Selected **merged** upstream pull requests, focused on correctness, regression testing and maintainability.
+<img src="assets/banners/open-source.svg" alt="Selected upstream work: seven merged pull requests across four projects, focused on correctness, regression testing and maintainability." width="100%" />
 
-| Project | Contribution | Pull requests |
-| :-- | :-- | :-- |
-| [AWS Lambda Powertools for Python](https://github.com/aws-powertools/powertools-lambda-python) | Fixed caller-input mutation and inconsistent parameter cache keys | [#8607](https://github.com/aws-powertools/powertools-lambda-python/pull/8607) · [#8614](https://github.com/aws-powertools/powertools-lambda-python/pull/8614) |
-| [chatflow-agent](https://github.com/GustavoBaranda/chatflow-agent) | Fixed postponed annotation resolution and array-item schemas for LLM tools | [#72](https://github.com/GustavoBaranda/chatflow-agent/pull/72) · [#87](https://github.com/GustavoBaranda/chatflow-agent/pull/87) |
-| [PySAD](https://github.com/selimfirat/pysad) | Completed postprocessing type hints and added metric serialization regression tests | [#392](https://github.com/selimfirat/pysad/pull/392) · [#418](https://github.com/selimfirat/pysad/pull/418) |
-| [E2E-Self-Heal](https://github.com/Lee-Dongwook/E2E-Self-Heal) | Implemented system-aware dark mode and accessible API health states | [#362](https://github.com/Lee-Dongwook/E2E-Self-Heal/pull/362) |
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/aws-powertools/powertools-lambda-python"><img src="assets/contributions/powertools.svg" width="100%" alt="Bug fixes: caller-input mutation and parameter cache keys; two merged PRs." /></a>
+      <h3><a href="https://github.com/aws-powertools/powertools-lambda-python">AWS Lambda Powertools for Python</a></h3>
+      <p>Fixed caller-input mutation and inconsistent parameter cache keys.</p>
+      <b>Merged:</b> <a href="https://github.com/aws-powertools/powertools-lambda-python/pull/8607">#8607</a> · <a href="https://github.com/aws-powertools/powertools-lambda-python/pull/8614">#8614</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/GustavoBaranda/chatflow-agent"><img src="assets/contributions/chatflow.svg" width="100%" alt="Tool schemas: postponed annotations and array-item schemas; two merged PRs." /></a>
+      <h3><a href="https://github.com/GustavoBaranda/chatflow-agent">chatflow-agent</a></h3>
+      <p>Fixed postponed annotation resolution and array-item schemas for LLM tools.</p>
+      <b>Merged:</b> <a href="https://github.com/GustavoBaranda/chatflow-agent/pull/72">#72</a> · <a href="https://github.com/GustavoBaranda/chatflow-agent/pull/87">#87</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/selimfirat/pysad"><img src="assets/contributions/pysad.svg" width="100%" alt="Tests and typing: postprocessing type hints and metric serialization; two merged PRs." /></a>
+      <h3><a href="https://github.com/selimfirat/pysad">PySAD</a></h3>
+      <p>Completed postprocessing type hints and added metric serialization regression tests.</p>
+      <b>Merged:</b> <a href="https://github.com/selimfirat/pysad/pull/392">#392</a> · <a href="https://github.com/selimfirat/pysad/pull/418">#418</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Lee-Dongwook/E2E-Self-Heal"><img src="assets/contributions/e2e.svg" width="100%" alt="UI and accessibility: system-aware dark mode and accessible API health states; one merged PR." /></a>
+      <h3><a href="https://github.com/Lee-Dongwook/E2E-Self-Heal">E2E-Self-Heal</a></h3>
+      <p>Implemented system-aware dark mode and accessible API health states.</p>
+      <b>Merged:</b> <a href="https://github.com/Lee-Dongwook/E2E-Self-Heal/pull/362">#362</a>
+    </td>
+  </tr>
+</table>
 
 [View all my pull requests →](https://github.com/pulls?q=is%3Apr+author%3ASumiRann1)
 
