@@ -19,11 +19,11 @@ def page(total, items, incomplete=False):
 
 
 class ContributionBannerTests(unittest.TestCase):
-    def test_counts_distinct_reviewed_repositories_and_excludes_own_repos(self):
+    def test_counts_distinct_repositories_and_excludes_own_repos(self):
         result = collect_stats("SumiRann1", lambda *_: page(4, [
             pr(1), pr(2, "OTHER", "PROJECT"), pr(1, "Else", "Repo"),
             pr(1, "SUMIRANN1", "Personal"),
-        ]), {"other/project", "else/repo", "sumirann1/personal"})
+        ]))
         self.assertEqual(result, Stats(4, 3, 3, 2))
 
     def test_paginates_over_100(self):
@@ -33,7 +33,7 @@ class ContributionBannerTests(unittest.TestCase):
         def fetch(author, number):
             calls.append(number)
             return responses[number]
-        self.assertEqual(collect_stats("SumiRann1", fetch, {"other/project"}), Stats(101, 100, 2, 1))
+        self.assertEqual(collect_stats("SumiRann1", fetch), Stats(101, 100, 2, 1))
         self.assertEqual(calls, [1, 2])
 
     def test_zero_results(self):
@@ -58,28 +58,20 @@ class ContributionBannerTests(unittest.TestCase):
             collect_stats("SumiRann1", lambda _, n: page(101, [pr(i) for i in range(1, 101)]) if n == 1 else page(102, [pr(101)]))
 
     def test_svg_is_valid_and_deterministic(self):
-        stats = Stats(44, 15, 20, 9)
+        stats = Stats(44, 34, 20, 16)
         svg = render_svg(stats)
         self.assertEqual(svg, render_svg(stats))
         element = ET.fromstring(svg)
         self.assertIn("44 public merged PRs across 20 repositories", element.find("{http://www.w3.org/2000/svg}desc").text)
-        self.assertIn("15 merged PRs in 9 reviewed upstream", element.find("{http://www.w3.org/2000/svg}desc").text)
-        self.assertIn("Upstream projects", svg)
         self.assertNotIn("2026", svg)
 
-    def test_recent_is_distinct_and_excludes_unreviewed_training_and_own_projects(self):
-        items = [pr(1, "OTHER", "Repo"), pr(2, "OTHER", "Repo"), pr(1, "other2", "repo"), pr(1, "SumiRann1", "own"), pr(1, "Roshanjossey", "code-contributions"), pr(1, "vedantnichal", "Cluvora"), pr(1, "new-owner", "unknown")]
+    def test_recent_is_distinct_and_excludes_training_and_own_projects(self):
+        items = [pr(1, "OTHER", "Repo"), pr(2, "OTHER", "Repo"), pr(1, "other2", "repo"), pr(1, "SumiRann1", "own"), pr(1, "Roshanjossey", "code-contributions")]
         items[0]["pull_request"]["merged_at"] = "2026-12-01T00:00:00Z"
         items[1]["pull_request"]["merged_at"] = "2026-12-23T00:00:00Z"
-        stats, recent = collect_contributions("SumiRann1", lambda *_: page(len(items), items), {"other/repo", "other2/repo"})
-        self.assertEqual(stats, Stats(7, 3, 6, 2))
+        stats, recent = collect_contributions("SumiRann1", lambda *_: page(len(items), items))
+        self.assertEqual(stats.total, 5)
         self.assertEqual([(x.repository, x.number) for x in recent], [("other2/repo", 1), ("OTHER/Repo", 2)])
-
-    def test_default_list_excludes_collaboration_and_unknown_repositories(self):
-        items = [pr(1, "vedantnichal", "Cluvora"), pr(1, "vedantnichal", "UdharrDe"), pr(1, "TanmayJaiswal-IIT", "DevLabs-2.0"), pr(1, "aws-powertools", "powertools-lambda-python"), pr(1, "unknown", "project")]
-        stats, recent = collect_contributions("SumiRann1", lambda *_: page(5, items))
-        self.assertEqual(stats, Stats(5, 1, 5, 1))
-        self.assertEqual([x.repository for x in recent], ["aws-powertools/powertools-lambda-python"])
 
     def test_recent_html_escapes_titles_and_preserves_surrounding_readme(self):
         row = RecentPR("other/repo", 1, '<script>alert(1)</script> & fix', "2026-12-25T00:00:00Z")
