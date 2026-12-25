@@ -70,19 +70,59 @@ Selected **merged** upstream pull requests, focused on correctness, regression t
 
 ## Technical toolbox
 
-**Languages**
-
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" alt="C++" /> <img src="https://img.shields.io/badge/JavaScript-716313?style=flat-square&amp;logo=javascript&amp;logoColor=white" alt="JavaScript" /> <img src="https://img.shields.io/badge/SQL-426A91?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="SQL" /> <img src="https://img.shields.io/badge/Bash-495D4B?style=flat-square&amp;logo=gnubash&amp;logoColor=white" alt="Bash" />
-
-**Backend & data**
-
-<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/Flask-343849?style=flat-square&amp;logo=flask&amp;logoColor=white" alt="Flask" /> <img src="https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/SQLite-185F89?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="SQLite" /> <img src="https://img.shields.io/badge/Supabase-26745C?style=flat-square&amp;logo=supabase&amp;logoColor=white" alt="Supabase" />
-
-**AI engineering & infrastructure**
-
-<img src="https://img.shields.io/badge/LangGraph-374C56?style=flat-square&amp;logo=langchain&amp;logoColor=white" alt="LangGraph" /> <img src="https://img.shields.io/badge/TensorFlow-A95B16?style=flat-square&amp;logo=tensorflow&amp;logoColor=white" alt="TensorFlow" /> <img src="https://img.shields.io/badge/Docker-1673AD?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/GitHub%20Actions-315EAB?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" /> <img src="https://img.shields.io/badge/NGINX-257844?style=flat-square&amp;logo=nginx&amp;logoColor=white" alt="NGINX" /> <img src="https://img.shields.io/badge/Linux-55586A?style=flat-square&amp;logo=linux&amp;logoColor=white" alt="Linux" /> <img src="https://img.shields.io/badge/pytest-476487?style=flat-square&amp;logo=pytest&amp;logoColor=white" alt="pytest" />
-
-MCP · RAG · LangChain · Git · Redis (currently learning) · System design
+<table width="100%">
+  <thead><tr><th width="24%" align="left">Category</th><th align="left">Technologies &amp; tools</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>Languages</b></td>
+      <td>
+        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" />
+        <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=white" alt="C++" />
+        <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="SQL" />
+        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript" />
+        <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&amp;logo=gnubash&amp;logoColor=white" alt="Bash" />
+      </td>
+    </tr>
+    <tr>
+      <td><b>Backend &amp; data</b></td>
+      <td>
+        <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&amp;logo=flask&amp;logoColor=white" alt="Flask" />
+        <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&amp;logo=sqlite&amp;logoColor=white" alt="SQLite" />
+        <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&amp;logo=supabase&amp;logoColor=black" alt="Supabase" />
+      </td>
+    </tr>
+    <tr>
+      <td><b>AI engineering</b></td>
+      <td>
+        <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&amp;logo=langchain&amp;logoColor=white" alt="LangGraph" />
+        <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&amp;logo=langchain&amp;logoColor=white" alt="LangChain" />
+        <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&amp;logo=tensorflow&amp;logoColor=white" alt="TensorFlow" />
+        <img src="https://img.shields.io/badge/ChromaDB-FF6F61?style=for-the-badge" alt="ChromaDB" />
+        <img src="https://img.shields.io/badge/MCP-353A43?style=for-the-badge" alt="MCP" />
+        <kbd>RAG</kbd>
+      </td>
+    </tr>
+    <tr>
+      <td><b>Infrastructure &amp; quality</b></td>
+      <td>
+        <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&amp;logo=linux&amp;logoColor=black" alt="Linux" />
+        <img src="https://img.shields.io/badge/Arch%20Linux-1793D1?style=for-the-badge&amp;logo=archlinux&amp;logoColor=white" alt="Arch Linux" />
+        <img src="https://img.shields.io/badge/Hyprland-0055AA?style=for-the-badge&amp;logo=wayland&amp;logoColor=white" alt="Hyprland" />
+        <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white" alt="Docker" />
+        <img src="https://img.shields.io/badge/NGINX-009639?style=for-the-badge&amp;logo=nginx&amp;logoColor=white" alt="NGINX" />
+        <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" />
+        <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" />
+        <img src="https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&amp;logo=pytest&amp;logoColor=white" alt="pytest" />
+      </td>
+    </tr>
+    <tr>
+      <td><b>Currently deepening</b></td>
+      <td><img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis" /> <kbd>Caching patterns</kbd> <kbd>Authentication</kbd> <kbd>System design</kbd></td>
+    </tr>
+  </tbody>
+</table>
 
 **Hands-on backend labs:** [Authentication](https://github.com/SumiRann1/Learning-Authentication) · [Caching](https://github.com/SumiRann1/Learning-Caching) · [NGINX & Docker](https://github.com/SumiRann1/Learning-NGINX_and_Docker) · [CI/CD](https://github.com/SumiRann1/Learning-GH_WF)
 
