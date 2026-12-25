@@ -14,20 +14,27 @@ SEARCH_LIMIT = 1000
 RECENT_LIMIT = 3
 START_MARKER = '<!-- recent-merged:start -->'
 END_MARKER = '<!-- recent-merged:end -->'
-# Practice and assignment repositories remain in the counts but not the recent showcase.
-PRACTICE_REPOS = frozenset({
-    'roshanjossey/code-contributions', 'tanmayjaiswal-iit/devlabs-2.0',
-    'openlake/gitstartedwithus', 'sumagnadas/gitstartedwithus_v2',
-    'smt96700/computer_coding_club_github_class',
+# Reviewed upstream projects only. Unknown repos still count toward the total,
+# but must be reviewed and listed here before contributing to upstream metrics.
+UPSTREAM_REPOS = frozenset({
+    "selimfirat/pysad",
+    "gustavobaranda/chatflow-agent",
+    "l1uk3/better-events",
+    "aws-powertools/powertools-lambda-python",
+    "pipeshub-ai/pipeshub-ai",
+    "srikar-kompella/tickerbands",
+    "techfreakworm/claude-soma-lite",
+    "lee-dongwook/e2e-self-heal",
+    "stellarbrief/upgrade-drill",
 })
 
 
 @dataclass(frozen=True)
 class Stats:
     total: int
-    external: int
+    upstream: int
     repositories: int
-    external_repositories: int
+    upstream_repositories: int
 
 
 @dataclass(frozen=True)
@@ -58,7 +65,7 @@ def fetch_page(author, page):
         return json.load(response)
 
 
-def collect_contributions(author, fetch=fetch_page):
+def collect_contributions(author, fetch=fetch_page, upstream_repos=UPSTREAM_REPOS):
     """Reject partial/unstable results rather than publishing an inaccurate total."""
     first = fetch(author, 1)
     expected = first["total_count"]
@@ -70,8 +77,9 @@ def collect_contributions(author, fetch=fetch_page):
     author = author.casefold()
     seen = set()
     repos = set()
-    external_repos = set()
-    external = 0
+    upstream_projects = set()
+    upstream = 0
+    reviewed = {name.casefold() for name in upstream_repos}
     recent = []
     pages = max(1, (expected + PAGE_SIZE - 1) // PAGE_SIZE)
     for page in range(1, pages + 1):
@@ -94,11 +102,11 @@ def collect_contributions(author, fetch=fetch_page):
                 raise ValueError("Duplicate PR in paginated search; retry later")
             seen.add(key)
             repos.add(repository)
-            if repository[0] != author:
-                external += 1
-                external_repos.add(repository)
+            if repository[0] != author and '/'.join(repository) in reviewed:
+                upstream += 1
+                upstream_projects.add(repository)
                 merged = item["pull_request"].get("merged_at")
-                if "/".join(repository) not in PRACTICE_REPOS and merged:
+                if merged:
                     name = f"{owner}/{repo}"
                     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name):
                         raise ValueError("Unexpected repository name")
@@ -107,7 +115,7 @@ def collect_contributions(author, fetch=fetch_page):
                     recent.append(RecentPR(name, item["number"], item.get("title") or "Merged contribution", merged))
     if len(seen) != expected:
         raise ValueError(f"Expected {expected} PRs but retrieved {len(seen)}")
-    stats = Stats(expected, external, len(repos), len(external_repos))
+    stats = Stats(expected, upstream, len(repos), len(upstream_projects))
     selected, distinct = [], set()
     for pr in sorted(recent, key=lambda pr: (pr.merged_at, pr.repository.casefold(), pr.number), reverse=True):
         repo = pr.repository.casefold()
@@ -119,13 +127,13 @@ def collect_contributions(author, fetch=fetch_page):
     return stats, selected
 
 
-def collect_stats(author, fetch=fetch_page):
-    return collect_contributions(author, fetch)[0]
+def collect_stats(author, fetch=fetch_page, upstream_repos=UPSTREAM_REPOS):
+    return collect_contributions(author, fetch, upstream_repos)[0]
 
 
 def render_recent(prs):
     if not prs:
-        return "<p>No recent external project contributions found.</p>"
+        return "<p>No recent reviewed upstream contributions found.</p>"
     rows = []
     for pr in prs:
         # Never insert remote titles as raw HTML or trust remote link strings.
@@ -157,14 +165,14 @@ def update_recent(readme, prs):
 
 def render_svg(stats):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="136" viewBox="0 0 960 136" role="img" aria-labelledby="title desc">
-<title id="title">Contribution history</title><desc id="desc">{stats.total} public merged PRs across {stats.repositories} repositories, including {stats.external} merged PRs in {stats.external_repositories} external repositories.</desc>
+<title id="title">Contribution history</title><desc id="desc">{stats.total} public merged PRs across {stats.repositories} repositories, including {stats.upstream} merged PRs in {stats.upstream_repositories} reviewed upstream open-source repositories.</desc>
 <rect x=".5" y=".5" width="959" height="135" rx="5" fill="#171E1B" stroke="#414D45"/>
 <g transform="translate(26 24)" fill="none" stroke="#B7D99A" stroke-width="3"><circle cx="14" cy="9" r="6"/><circle cx="14" cy="78" r="6"/><circle cx="59" cy="42" r="6"/><path d="M14 15v57M59 36v-9c0-17-13-18-24-18H20M59 48v10c0 14-13 20-24 20H20"/></g>
 <text x="111" y="54" fill="#F3F0E8" font-family="Georgia, serif" font-size="27">Contribution history</text>
 <text x="112" y="85" fill="#BCC7B9" font-family="DejaVu Sans, sans-serif" font-size="14">Public PRs · refreshed daily</text>
 <path d="M402 19V117M587 19V117M772 19V117" stroke="#414D45"/>
-<g fill="#B7D99A" font-family="Georgia, serif" font-size="51" font-weight="bold" text-anchor="middle"><text x="495" y="76">{stats.total}</text><text x="680" y="76">{stats.external}</text><text x="865" y="76">{stats.external_repositories}</text></g>
-<g fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="13" text-anchor="middle"><text x="495" y="103">All merged PRs</text><text x="680" y="103">External PRs</text><text x="865" y="103">External repos</text></g>
+<g fill="#B7D99A" font-family="Georgia, serif" font-size="51" font-weight="bold" text-anchor="middle"><text x="495" y="76">{stats.total}</text><text x="680" y="76">{stats.upstream}</text><text x="865" y="76">{stats.upstream_repositories}</text></g>
+<g fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="13" text-anchor="middle"><text x="495" y="103">All merged PRs</text><text x="680" y="103">Upstream PRs</text><text x="865" y="103">Upstream projects</text></g>
 </svg>
 '''
 

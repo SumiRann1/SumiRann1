@@ -63,21 +63,21 @@ A local-first agent runtime for developers, with a terminal interface, persisten
 
 ## Open-source contributions
 
-<a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1"><img src="assets/banners/open-source.svg" alt="Automatically refreshed public merged pull request counts and external repository count." width="100%" /></a>
+<a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1"><img src="assets/banners/open-source.svg" alt="Automatically refreshed public merged PR count, reviewed upstream PR count and upstream project count." width="100%" /></a>
 
-[All public merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1) · [External merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1+-user%3ASumiRann1). Counts refresh daily via GitHub Actions; external PRs include collaborative projects and coursework. The cards below highlight selected upstream open-source fixes.
+[All public merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1) · [Upstream repository classification](scripts/update_contribution_banner.py). Counts refresh daily via GitHub Actions. Upstream metrics include only reviewed independent open-source projects; personal, collaborative projects (including Cluvora and UdharrDe), coursework and unreviewed repositories remain in the total only. Add newly reviewed upstream repositories to the classification list.
 
 ### Recent merged contributions
 
-One latest merged PR per external project repository (practice and assignment repositories excluded); refreshed daily.
+One latest merged PR per reviewed upstream project; refreshed daily.
 
 <!-- recent-merged:start -->
 <table width="100%">
   <thead><tr><th align="left">Repository</th><th align="left">Merged contribution</th><th>PR</th><th>Merged (UTC)</th></tr></thead>
   <tbody>
-  <tr><td><b>vedantnichal/Cluvora</b></td><td><a href="https://github.com/vedantnichal/Cluvora/pull/11">Fixed Naming Issues and update few files</a></td><td><a href="https://github.com/vedantnichal/Cluvora/pull/11">#11</a></td><td>2026-11-16</td></tr>
   <tr><td><b>aws-powertools/powertools-lambda-python</b></td><td><a href="https://github.com/aws-powertools/powertools-lambda-python/pull/8614">fix(parameters): use shared cache key in get_parameters_by_name</a></td><td><a href="https://github.com/aws-powertools/powertools-lambda-python/pull/8614">#8614</a></td><td>2026-10-29</td></tr>
   <tr><td><b>selimfirat/pysad</b></td><td><a href="https://github.com/selimfirat/pysad/pull/418">test: add pickle round-trip tests for pysad.evaluation metrics</a></td><td><a href="https://github.com/selimfirat/pysad/pull/418">#418</a></td><td>2026-10-25</td></tr>
+  <tr><td><b>pipeshub-ai/pipeshub-ai</b></td><td><a href="https://github.com/pipeshub-ai/pipeshub-ai/pull/4142">test(utils): add unit tests for unreadable_file_as_parse_error</a></td><td><a href="https://github.com/pipeshub-ai/pipeshub-ai/pull/4142">#4142</a></td><td>2026-10-24</td></tr>
   </tbody>
 </table>
 <!-- recent-merged:end -->
