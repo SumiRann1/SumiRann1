@@ -1,0 +1,69 @@
+import unittest
+import xml.etree.ElementTree as ET
+
+from scripts.update_contribution_banner import Stats, collect_stats, render_svg
+
+
+def pr(number, owner="other", repo="project", author="SumiRann1"):
+    return {
+        "number": number,
+        "user": {"login": author},
+        "repository_url": f"https://api.github.com/repos/{owner}/{repo}",
+        "pull_request": {"merged_at": "2026-12-25T00:00:00Z"},
+    }
+
+
+def page(total, items, incomplete=False):
+    return {"total_count": total, "incomplete_results": incomplete, "items": items}
+
+
+class ContributionBannerTests(unittest.TestCase):
+    def test_counts_distinct_repositories_and_excludes_own_repos(self):
+        result = collect_stats("SumiRann1", lambda *_: page(4, [
+            pr(1), pr(2, "OTHER", "PROJECT"), pr(1, "Else", "Repo"),
+            pr(1, "SUMIRANN1", "Personal"),
+        ]))
+        self.assertEqual(result, Stats(4, 3, 3, 2))
+
+    def test_paginates_over_100(self):
+        responses = {1: page(101, [pr(i) for i in range(1, 101)]),
+                     2: page(101, [pr(101, "SumiRann1", "Own")])}
+        calls = []
+        def fetch(author, number):
+            calls.append(number)
+            return responses[number]
+        self.assertEqual(collect_stats("SumiRann1", fetch), Stats(101, 100, 2, 1))
+        self.assertEqual(calls, [1, 2])
+
+    def test_zero_results(self):
+        self.assertEqual(collect_stats("SumiRann1", lambda *_: page(0, [])), Stats(0, 0, 0, 0))
+
+    def test_rejects_incomplete_results(self):
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            collect_stats("SumiRann1", lambda *_: page(1, [pr(1)], True))
+
+    def test_rejects_missing_and_duplicate_results(self):
+        with self.assertRaisesRegex(ValueError, "retrieved"):
+            collect_stats("SumiRann1", lambda *_: page(2, [pr(1)]))
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            collect_stats("SumiRann1", lambda *_: page(2, [pr(1), pr(1)]))
+
+    def test_rejects_search_limit(self):
+        with self.assertRaisesRegex(ValueError, "1000"):
+            collect_stats("SumiRann1", lambda *_: page(1001, []))
+
+    def test_rejects_changed_total(self):
+        with self.assertRaisesRegex(ValueError, "changed"):
+            collect_stats("SumiRann1", lambda _, n: page(101, [pr(i) for i in range(1, 101)]) if n == 1 else page(102, [pr(101)]))
+
+    def test_svg_is_valid_and_deterministic(self):
+        stats = Stats(44, 34, 20, 16)
+        svg = render_svg(stats)
+        self.assertEqual(svg, render_svg(stats))
+        element = ET.fromstring(svg)
+        self.assertIn("44 public merged PRs across 20 repositories", element.find("{http://www.w3.org/2000/svg}desc").text)
+        self.assertNotIn("2026", svg)
+
+
+if __name__ == "__main__":
+    unittest.main()

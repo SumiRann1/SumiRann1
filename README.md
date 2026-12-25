@@ -55,9 +55,9 @@ I'm a Computer Science Engineering undergraduate at **IIT Bhilai**. I build back
 
 ## Open-source contributions
 
-<a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3ASumiRann1"><img src="assets/banners/open-source.svg" alt="Contribution history: 44 merged PRs across 20 repositories, including 34 merged PRs in 16 external repositories. Verified 25 Dec 2026." width="100%" /></a>
+<a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1"><img src="assets/banners/open-source.svg" alt="Automatically refreshed public merged pull request counts and external repository count." width="100%" /></a>
 
-[All 44 merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3ASumiRann1) span 20 repositories; [34 external PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3ASumiRann1+-user%3ASumiRann1) span 16, including collaborative projects and coursework. The cards below highlight selected upstream open-source fixes. Counts are a snapshot as of 25 Dec 2026.
+[All public merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1) · [External merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1+-user%3ASumiRann1). Counts refresh daily via GitHub Actions; external PRs include collaborative projects and coursework. The cards below highlight selected upstream open-source fixes.
 
 <table width="100%">
   <tr>
