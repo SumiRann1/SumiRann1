@@ -101,7 +101,7 @@ Selected **merged** upstream pull requests, focused on correctness, regression t
         <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&amp;logo=tensorflow&amp;logoColor=white" alt="TensorFlow" />
         <img src="https://img.shields.io/badge/ChromaDB-FF6F61?style=for-the-badge" alt="ChromaDB" />
         <img src="https://img.shields.io/badge/MCP-353A43?style=for-the-badge" alt="MCP" />
-        <kbd>RAG</kbd>
+        <img src="https://img.shields.io/badge/RAG-36584F?style=for-the-badge" alt="RAG" />
       </td>
     </tr>
     <tr>
@@ -119,7 +119,7 @@ Selected **merged** upstream pull requests, focused on correctness, regression t
     </tr>
     <tr>
       <td><b>Currently deepening</b></td>
-      <td><img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis" /> <kbd>Caching patterns</kbd> <kbd>Authentication</kbd> <kbd>System design</kbd></td>
+      <td><img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis" /> <img src="https://img.shields.io/badge/Caching%20patterns-486253?style=for-the-badge" alt="Caching patterns" /> <img src="https://img.shields.io/badge/Authentication-486253?style=for-the-badge" alt="Authentication" /> <img src="https://img.shields.io/badge/System%20design-486253?style=for-the-badge" alt="System design" /></td>
     </tr>
   </tbody>
 </table>
