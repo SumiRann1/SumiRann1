@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">Starvix architecture</title><desc id="desc">Simplified documented architecture: guarded terminal input enters LangGraph; the chat node communicates with model providers and SQLite checkpoints, calls tools that use long-term memory, and requests approval for mutations. Output guardrails protect responses.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A3B8A1"/></marker></defs>
+<rect x=".5" y=".5" width="959" height="299" rx="6" fill="#171E1B" stroke="#414D45"/>
+<text x="24" y="32" fill="#B7D99A" font-family="DejaVu Sans Mono, monospace" font-size="12" letter-spacing="1.4">STARVIX / DOCUMENTED ARCHITECTURE</text>
+<path d="M24 48H936" stroke="#414D45"/>
+<text x="24" y="77" fill="#B7D99A" font-family="DejaVu Sans Mono, monospace" font-size="23" >$ starvix chat</text>
+<text x="24" y="105" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="18" >Local-first runtime</text>
+<text x="24" y="129" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="13" >$ starvix threads</text>
+<text x="24" y="150" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="13" >$ starvix status</text>
+<path d="M24 166H228" stroke="#414D45"/>
+<text x="24" y="191" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="14" >Input guardrails</text><text x="24" y="214" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="14" >Context expansion</text><text x="24" y="237" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="14" >Output redaction</text>
+<path d="M252 52V274" stroke="#414D45"/>
+<rect x="276" y="91" width="164" height="65" rx="4" fill="#26332A" stroke="#526153"/><text x="358" y="115" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="17" text-anchor="middle" font-weight="bold">Guarded input</text><text x="358" y="136" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="12" text-anchor="middle">terminal / context</text>
+<rect x="489" y="91" width="172" height="65" rx="4" fill="#B7D99A" stroke="#526153"/><text x="575" y="115" fill="#171E1B" font-family="DejaVu Sans, sans-serif" font-size="17" text-anchor="middle" font-weight="bold">Chat node</text><text x="575" y="136" fill="#33483B" font-family="DejaVu Sans Mono, monospace" font-size="12" text-anchor="middle">LangGraph</text>
+<rect x="711" y="91" width="224" height="65" rx="4" fill="#26332A" stroke="#526153"/><text x="823" y="115" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="17" text-anchor="middle" font-weight="bold">Tool node</text><text x="823" y="136" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="12" text-anchor="middle">MCP / dev tools</text>
+<path d="M440 123H484" fill="none" stroke="#A3B8A1" stroke-width="1.8" marker-end="url(#arrow)"/><path d="M661 113H706" fill="none" stroke="#A3B8A1" stroke-width="1.8" marker-end="url(#arrow)"/><path d="M711 139H666" fill="none" stroke="#A3B8A1" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="489" y="195" width="172" height="63" rx="4" fill="#26332A" stroke="#526153"/><text x="575" y="219" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="17" text-anchor="middle" font-weight="bold">Model gateway</text><text x="575" y="240" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="12" text-anchor="middle">Groq / Gemini / OR</text>
+<rect x="711" y="195" width="224" height="63" rx="4" fill="#26332A" stroke="#526153"/><text x="823" y="219" fill="#F3F0E8" font-family="DejaVu Sans, sans-serif" font-size="17" text-anchor="middle" font-weight="bold">Approval &amp; memory</text><text x="823" y="240" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="12" text-anchor="middle">HITL / SQLite LTM</text>
+<path d="M575 156V191" fill="none" stroke="#A3B8A1" stroke-width="1.8" marker-end="url(#arrow)"/><path d="M823 156V191" fill="none" stroke="#A3B8A1" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M576 91V70H775" stroke="#A3B8A1" fill="none" stroke-width="1.5"/>
+<text x="787" y="75" fill="#BCC7B9" font-family="DejaVu Sans, sans-serif" font-size="13" >SQLite checkpoints</text>
+<text x="276" y="280" fill="#BCC7B9" font-family="DejaVu Sans Mono, monospace" font-size="12" >Simplified view of the repository's architecture</text>
+</svg>

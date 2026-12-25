@@ -1,7 +1,7 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from scripts.update_contribution_banner import Stats, collect_stats, render_svg
+from scripts.update_contribution_banner import Stats, RecentPR, collect_stats, collect_contributions, render_svg, render_recent, update_recent, START_MARKER, END_MARKER
 
 
 def pr(number, owner="other", repo="project", author="SumiRann1"):
@@ -10,6 +10,7 @@ def pr(number, owner="other", repo="project", author="SumiRann1"):
         "user": {"login": author},
         "repository_url": f"https://api.github.com/repos/{owner}/{repo}",
         "pull_request": {"merged_at": "2026-12-25T00:00:00Z"},
+        "title": "Fix regression",
     }
 
 
@@ -63,6 +64,29 @@ class ContributionBannerTests(unittest.TestCase):
         element = ET.fromstring(svg)
         self.assertIn("44 public merged PRs across 20 repositories", element.find("{http://www.w3.org/2000/svg}desc").text)
         self.assertNotIn("2026", svg)
+
+    def test_recent_is_distinct_and_excludes_training_and_own_projects(self):
+        items = [pr(1, "OTHER", "Repo"), pr(2, "OTHER", "Repo"), pr(1, "other2", "repo"), pr(1, "SumiRann1", "own"), pr(1, "Roshanjossey", "code-contributions")]
+        items[0]["pull_request"]["merged_at"] = "2026-12-01T00:00:00Z"
+        items[1]["pull_request"]["merged_at"] = "2026-12-23T00:00:00Z"
+        stats, recent = collect_contributions("SumiRann1", lambda *_: page(len(items), items))
+        self.assertEqual(stats.total, 5)
+        self.assertEqual([(x.repository, x.number) for x in recent], [("other2/repo", 1), ("OTHER/Repo", 2)])
+
+    def test_recent_html_escapes_titles_and_preserves_surrounding_readme(self):
+        row = RecentPR("other/repo", 1, '<script>alert(1)</script> & fix', "2026-12-25T00:00:00Z")
+        content = "before\n" + START_MARKER + "\nold\n" + END_MARKER + "\nafter"
+        updated = update_recent(content, [row])
+        self.assertIn("&lt;script&gt;", updated)
+        self.assertNotIn("<script>", updated)
+        self.assertIn("https://github.com/other/repo/pull/1", updated)
+        self.assertTrue(updated.startswith("before"))
+        self.assertTrue(updated.endswith("after"))
+        self.assertEqual(update_recent(updated, [row]), updated)
+
+    def test_recent_rejects_missing_markers(self):
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            update_recent("no markers", [])
 
 
 if __name__ == "__main__":

@@ -16,40 +16,48 @@ I'm a Computer Science Engineering undergraduate at **IIT Bhilai**. I build back
 
 ## Selected projects
 
-<table>
+### [Starvix](https://github.com/SumiRann1/Starvix) · Flagship project
+
+<a href="https://github.com/SumiRann1/Starvix"><img src="assets/projects/starvix-spotlight.svg" alt="Starvix: guarded terminal input, LangGraph chat node, tool execution, model providers, SQLite persistence and human approval. Simplified documented architecture." width="100%" /></a>
+
+A local-first agent runtime for developers, with a terminal interface, persistent SQLite memory, tool calling and human-in-the-loop approvals. Designed around **explicit state, safe tool execution and multi-provider model support**.
+
+<code>Python</code> <code>LangGraph</code> <code>MCP</code> <code>SQLite</code> <code>Typer</code> <code>Rich</code>
+
+[Repository and documentation →](https://github.com/SumiRann1/Starvix)
+
+### More projects
+
+<table width="100%">
   <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/SumiRann1/Starvix"><img src="assets/projects/profile-starvix.svg" width="100%" alt="Starvix technical feature illustration" /></a>
-      <h3><a href="https://github.com/SumiRann1/Starvix">Starvix</a></h3>
-      <p>A local-first agent runtime for developers, with a terminal interface, persistent SQLite memory, tool calling and human-in-the-loop approvals.</p>
-      <p><code>Python</code> <code>LangGraph</code> <code>MCP</code> <code>SQLite</code></p>
-      <a href="https://github.com/SumiRann1/Starvix">Repository ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/SumiRann1/StudentOS"><img src="assets/projects/profile-studentos.svg" width="100%" alt="StudentOS technical feature illustration" /></a>
+    <td width="33%" valign="top">
+      <a href="assets/screenshots/studentos-api.jpg"><img src="assets/screenshots/studentos-api.jpg" width="100%" alt="Actual StudentOS public Swagger API documentation showing chat and grader endpoints" /></a>
       <h3><a href="https://github.com/SumiRann1/StudentOS">StudentOS</a></h3>
       <p>Academic AI assistant with specialized agents for email, coursework and timetables, streaming responses and scheduled background workflows.</p>
       <p><code>FastAPI</code> <code>LangGraph</code> <code>React Native</code> <code>APScheduler</code></p>
-      <a href="https://github.com/SumiRann1/StudentOS">Repository ↗</a>
+      <a href="https://github.com/SumiRann1/StudentOS">Repository</a> · <a href="https://studentos-zklf.onrender.com/docs">Live API docs</a>
+      <details><summary>Technical overview</summary><img src="assets/projects/profile-studentos.svg" width="100%" alt="Documented StudentOS API endpoints" /></details>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/SumiRann1/LostLinks"><img src="assets/projects/profile-lostlinks.svg" width="100%" alt="LostLinks technical feature illustration" /></a>
+    <td width="33%" valign="top">
+      <a href="assets/screenshots/lostlinks-home.jpg"><img src="assets/screenshots/lostlinks-home.jpg" width="100%" alt="Actual public LostLinks homepage" /></a>
       <h3><a href="https://github.com/SumiRann1/LostLinks">LostLinks</a></h3>
       <p>Team-built campus lost-and-found application with AI-assisted item cataloging, conversational search and location-based discovery.</p>
       <p><code>Flask</code> <code>Gemini</code> <code>LangGraph</code> <code>Supabase</code></p>
-      <a href="https://github.com/SumiRann1/LostLinks">Repository ↗</a> · <a href="https://lostlinks.onrender.com">Demo ↗</a>
+      <a href="https://github.com/SumiRann1/LostLinks">Repository</a> · <a href="https://lostlinks.onrender.com">Demo</a>
+      <details><summary>Technical overview</summary><img src="assets/projects/profile-lostlinks.svg" width="100%" alt="Illustrative LostLinks cataloging and search workflow" /></details>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/vedantnichal/Cluvora"><img src="assets/projects/profile-cluvora.svg" width="100%" alt="Cluvora technical feature illustration" /></a>
+    <td width="33%" valign="top">
+      <a href="assets/screenshots/cluvora-home.jpg"><img src="assets/screenshots/cluvora-home.jpg" width="100%" alt="Actual public Cluvora homepage" /></a>
       <h3><a href="https://github.com/vedantnichal/Cluvora">Cluvora</a></h3>
       <p>Collaborative campus portal for club discovery and announcements. Contributed UI pages and the handbook-grounded AI chatbot.</p>
       <p><code>Flask</code> <code>LangGraph</code> <code>FastEmbed</code> <code>SQLite</code></p>
-      <a href="https://github.com/vedantnichal/Cluvora">Repository ↗</a> · <a href="https://cluvora.onrender.com/">Demo ↗</a>
+      <a href="https://github.com/vedantnichal/Cluvora">Repository</a> · <a href="https://cluvora.onrender.com/">Demo</a>
+      <details><summary>Technical overview</summary><img src="assets/projects/profile-cluvora.svg" width="100%" alt="Cluvora documented RAG workflow" /></details>
     </td>
   </tr>
 </table>
+
+<sub>Actual public web previews: StudentOS API documentation, LostLinks homepage and Cluvora homepage. Click an image to view it at full size.</sub>
 
 ---
 
@@ -58,6 +66,23 @@ I'm a Computer Science Engineering undergraduate at **IIT Bhilai**. I build back
 <a href="https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1"><img src="assets/banners/open-source.svg" alt="Automatically refreshed public merged pull request counts and external repository count." width="100%" /></a>
 
 [All public merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1) · [External merged PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3ASumiRann1+-user%3ASumiRann1). Counts refresh daily via GitHub Actions; external PRs include collaborative projects and coursework. The cards below highlight selected upstream open-source fixes.
+
+### Recent merged contributions
+
+One latest merged PR per external project repository (practice and assignment repositories excluded); refreshed daily.
+
+<!-- recent-merged:start -->
+<table width="100%">
+  <thead><tr><th align="left">Repository</th><th align="left">Merged contribution</th><th>PR</th><th>Merged (UTC)</th></tr></thead>
+  <tbody>
+  <tr><td><b>vedantnichal/Cluvora</b></td><td><a href="https://github.com/vedantnichal/Cluvora/pull/11">Fixed Naming Issues and update few files</a></td><td><a href="https://github.com/vedantnichal/Cluvora/pull/11">#11</a></td><td>2026-11-16</td></tr>
+  <tr><td><b>aws-powertools/powertools-lambda-python</b></td><td><a href="https://github.com/aws-powertools/powertools-lambda-python/pull/8614">fix(parameters): use shared cache key in get_parameters_by_name</a></td><td><a href="https://github.com/aws-powertools/powertools-lambda-python/pull/8614">#8614</a></td><td>2026-10-29</td></tr>
+  <tr><td><b>selimfirat/pysad</b></td><td><a href="https://github.com/selimfirat/pysad/pull/418">test: add pickle round-trip tests for pysad.evaluation metrics</a></td><td><a href="https://github.com/selimfirat/pysad/pull/418">#418</a></td><td>2026-10-25</td></tr>
+  </tbody>
+</table>
+<!-- recent-merged:end -->
+
+### Selected upstream contributions
 
 <table width="100%">
   <tr>
@@ -149,6 +174,10 @@ I'm a Computer Science Engineering undergraduate at **IIT Bhilai**. I build back
     </tr>
   </tbody>
 </table>
+
+### Backend engineering learning path
+
+<img src="assets/banners/backend-roadmap.svg" alt="Backend learning path: HTTP and Git, PostgreSQL, authentication, Redis caching, NGINX, Docker and CI/CD. Study areas and hands-on practice." width="100%" />
 
 **Hands-on backend labs:** [Authentication](https://github.com/SumiRann1/Learning-Authentication) · [Caching](https://github.com/SumiRann1/Learning-Caching) · [NGINX & Docker](https://github.com/SumiRann1/Learning-NGINX_and_Docker) · [CI/CD](https://github.com/SumiRann1/Learning-GH_WF)
 

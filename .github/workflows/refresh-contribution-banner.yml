@@ -45,18 +45,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Fetch public PR counts and render banner
+      - name: Fetch public PR counts and recent merged work
         run: python3 scripts/update_contribution_banner.py --author "$GITHUB_REPOSITORY_OWNER"
-      - name: Commit changed banner
+      - name: Commit changed contribution assets
         run: |
-          git add -- assets/banners/open-source.svg
+          git add -- assets/banners/open-source.svg README.md
           if git diff --cached --quiet; then
-            echo "Counts unchanged; nothing to commit."
+            echo "Contribution data unchanged; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh public contribution statistics"
+          git commit -m "chore: refresh public contribution statistics and recent work"
           if ! git push origin HEAD:main; then
             git pull --rebase origin main
             git push origin HEAD:main

@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import re
+from html import escape
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -9,6 +11,15 @@ from urllib.request import Request, urlopen
 
 PAGE_SIZE = 100
 SEARCH_LIMIT = 1000
+RECENT_LIMIT = 3
+START_MARKER = '<!-- recent-merged:start -->'
+END_MARKER = '<!-- recent-merged:end -->'
+# Practice and assignment repositories remain in the counts but not the recent showcase.
+PRACTICE_REPOS = frozenset({
+    'roshanjossey/code-contributions', 'tanmayjaiswal-iit/devlabs-2.0',
+    'openlake/gitstartedwithus', 'sumagnadas/gitstartedwithus_v2',
+    'smt96700/computer_coding_club_github_class',
+})
 
 
 @dataclass(frozen=True)
@@ -17,6 +28,14 @@ class Stats:
     external: int
     repositories: int
     external_repositories: int
+
+
+@dataclass(frozen=True)
+class RecentPR:
+    repository: str
+    number: int
+    title: str
+    merged_at: str
 
 
 def fetch_page(author, page):
@@ -39,7 +58,7 @@ def fetch_page(author, page):
         return json.load(response)
 
 
-def collect_stats(author, fetch=fetch_page):
+def collect_contributions(author, fetch=fetch_page):
     """Reject partial/unstable results rather than publishing an inaccurate total."""
     first = fetch(author, 1)
     expected = first["total_count"]
@@ -53,6 +72,7 @@ def collect_stats(author, fetch=fetch_page):
     repos = set()
     external_repos = set()
     external = 0
+    recent = []
     pages = max(1, (expected + PAGE_SIZE - 1) // PAGE_SIZE)
     for page in range(1, pages + 1):
         data = first if page == 1 else fetch(author, page)
@@ -77,9 +97,62 @@ def collect_stats(author, fetch=fetch_page):
             if repository[0] != author:
                 external += 1
                 external_repos.add(repository)
+                merged = item["pull_request"].get("merged_at")
+                if "/".join(repository) not in PRACTICE_REPOS and merged:
+                    name = f"{owner}/{repo}"
+                    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", name):
+                        raise ValueError("Unexpected repository name")
+                    if not isinstance(item["number"], int) or item["number"] <= 0:
+                        raise ValueError("Unexpected PR number")
+                    recent.append(RecentPR(name, item["number"], item.get("title") or "Merged contribution", merged))
     if len(seen) != expected:
         raise ValueError(f"Expected {expected} PRs but retrieved {len(seen)}")
-    return Stats(expected, external, len(repos), len(external_repos))
+    stats = Stats(expected, external, len(repos), len(external_repos))
+    selected, distinct = [], set()
+    for pr in sorted(recent, key=lambda pr: (pr.merged_at, pr.repository.casefold(), pr.number), reverse=True):
+        repo = pr.repository.casefold()
+        if repo not in distinct:
+            selected.append(pr)
+            distinct.add(repo)
+            if len(selected) == RECENT_LIMIT:
+                break
+    return stats, selected
+
+
+def collect_stats(author, fetch=fetch_page):
+    return collect_contributions(author, fetch)[0]
+
+
+def render_recent(prs):
+    if not prs:
+        return "<p>No recent external project contributions found.</p>"
+    rows = []
+    for pr in prs:
+        # Never insert remote titles as raw HTML or trust remote link strings.
+        title = escape(" ".join(pr.title.split()), quote=True)
+        date = escape(pr.merged_at[:10], quote=True)
+        repo = escape(pr.repository, quote=True)
+        url = f"https://github.com/{repo}/pull/{pr.number}"
+        rows.append(
+            f'  <tr><td><b>{repo}</b></td><td><a href="{url}">{title}</a></td>'
+            f'<td><a href="{url}">#{pr.number}</a></td><td>{date}</td></tr>'
+        )
+    return (
+        '<table width="100%">\n'
+        '  <thead><tr><th align="left">Repository</th><th align="left">Merged contribution</th><th>PR</th><th>Merged (UTC)</th></tr></thead>\n'
+        '  <tbody>\n' + "\n".join(rows) + '\n  </tbody>\n</table>'
+    )
+
+
+def update_recent(readme, prs):
+    if readme.count(START_MARKER) != 1 or readme.count(END_MARKER) != 1:
+        raise ValueError("README must contain exactly one recent contribution block")
+    before, rest = readme.split(START_MARKER, 1)
+    if END_MARKER not in rest:
+        raise ValueError("Recent contribution markers out of order")
+    _, after = rest.split(END_MARKER, 1)
+    return before + START_MARKER + "\n" + render_recent(prs) + "\n" + END_MARKER + after
+
 
 
 def render_svg(stats):
@@ -100,15 +173,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--author", default="SumiRann1")
     parser.add_argument("--output", type=Path, default=Path("assets/banners/open-source.svg"))
+    parser.add_argument("--readme", type=Path, default=Path("README.md"))
     args = parser.parse_args()
-    svg = render_svg(collect_stats(args.author))
-    # No timestamp churn: identical counts mean identical output and no commit.
-    if args.output.exists() and args.output.read_text(encoding="utf-8") == svg:
-        print("Contribution counts unchanged.")
-        return
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(svg, encoding="utf-8")
-    print(f"Updated {args.output}")
+    stats, recent = collect_contributions(args.author)
+    svg = render_svg(stats)
+    readme = update_recent(args.readme.read_text(encoding="utf-8"), recent)
+    # Validate and generate both outputs before writing; no timestamp churn.
+    for destination, content in ((args.output, svg), (args.readme, readme)):
+        if destination.exists() and destination.read_text(encoding="utf-8") == content:
+            print(f"{destination} unchanged.")
+            continue
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(content, encoding="utf-8")
+        print(f"Updated {destination}")
 
 
 if __name__ == "__main__":
